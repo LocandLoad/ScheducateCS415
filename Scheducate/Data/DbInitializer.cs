@@ -38,7 +38,7 @@ namespace Scheducate.Data
                     (day: 3, startSlot: 18, endSlot: 24)  // Wednesday 9 AM–12 PM
                 }
             );
-            
+
 
             var friendSchedule = await GetOrCreateSchedule(
                 context,

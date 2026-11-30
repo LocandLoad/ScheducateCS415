@@ -14,7 +14,7 @@ public class UserGroupsControllerTests
 {
     private const string TestUserId = "test-user";
 
-   
+
     // TEST 1: A valid invitation can be accepted
     [Fact]
     public async Task AcceptInvitation_ValidInvitation_AddsMember()
@@ -233,7 +233,7 @@ public class UserGroupsControllerTests
 
             context.Users.Add(user);
         }
-                // Create separate group owner
+        // Create separate group owner
         var owner = await context.Users.FindAsync("test-owner");
 
         if (owner == null)
