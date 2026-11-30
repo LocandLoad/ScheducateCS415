@@ -30,3 +30,8 @@ A backlog item is Done when:
 - Navigate to 'index.html' at \ScheducateCS415\Scheducate.Tests\coveragereport\index.html
 - Right-click and select open with integrated browser
 - Resulting 
+
+## How to run docker container
+- Run 'docker build -t scheducate .'
+- Run 'docker run --rm -p 8080:8080 -e "SQLPassword=(actual password)" scheducate'
+- Navigate to localhost:8080
