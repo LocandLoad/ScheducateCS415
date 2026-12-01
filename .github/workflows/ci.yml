@@ -35,6 +35,7 @@ jobs:
           --no-build
           --configuration Release
           --collect:"XPlat Code Coverage"
+          --settings ../coverlet.runsettings
           --results-directory ./TestResults
 
       - name: Install ReportGenerator
@@ -43,10 +44,11 @@ jobs:
       - name: Generate coverage report
         working-directory: Scheducate.Tests
         run: >
-          reportgenerator
-          "-reports:TestResults/**/coverage.cobertura.xml"
-          "-targetdir:coverage-report"
-          "-reporttypes:Html;TextSummary"
+          reportgenerator 
+            "-reports:TestResults/**/coverage.cobertura.xml" 
+            "-targetdir:coverage-report" 
+            "-reporttypes:Html;TextSummary" 
+            "-classfilters:-AspNetCoreGeneratedDocument.*;-Scheducate.Migrations.*;-Scheducate.Views.*"
 
       - name: Upload coverage report
         if: always()
