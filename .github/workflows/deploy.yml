@@ -1,0 +1,48 @@
+name: Deploy to Azure
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Sign in to Azure
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Get ACR login server
+        id: acr
+        run: |
+          echo "login-server=$(az acr show \
+            --name '${{ secrets.ACR_NAME }}' \
+            --query loginServer -o tsv)" >> "$GITHUB_OUTPUT"
+
+      - name: Log in to ACR
+        run: az acr login --name '${{ secrets.ACR_NAME }}'
+
+      - name: Build and push Docker image
+        run: |
+          docker build . \
+            -t ${{ steps.acr.outputs.login-server }}/scheducate:${{ github.sha }}
+
+          docker push \
+            ${{ steps.acr.outputs.login-server }}/scheducate:${{ github.sha }}
+
+      - name: Deploy container to App Service
+        uses: azure/webapps-deploy@v2
+        with:
+          app-name: scheducate-web
+          images: ${{ steps.acr.outputs.login-server }}/scheducate:${{ github.sha }}
