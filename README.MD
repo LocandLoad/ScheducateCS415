@@ -32,6 +32,6 @@ A backlog item is Done when:
 - Resulting 
 
 ## How to run docker container
-- Run 'docker build -t scheducate .'
-- Run 'docker run --rm -p 8080:8080 -e "SQLPassword=(actual password)" scheducate'
+- Run 'docker compose up -d db'
+- Run 'docker compose up -d app --build'
 - Navigate to localhost:8080

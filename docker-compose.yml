@@ -1,0 +1,28 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: scheducate-db
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${DB_PASSWORD}"
+    ports:
+      - "14330:1433"
+    volumes:
+      - scheducate_sql_data:/var/opt/mssql
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: scheducate-app
+    ports:
+      - "8080:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      DatabaseProvider: SqlServer
+      ConnectionStrings__SqlServerConnection: "Server=db,1433;Database=Scheducate_Dev;User Id=sa;Password=${DB_PASSWORD};TrustServerCertificate=True;Encrypt=True"
+    depends_on:
+      - db
+
+volumes:
+  scheducate_sql_data:
