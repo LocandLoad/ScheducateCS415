@@ -22,41 +22,41 @@ jobs:
           client-id: ${{ secrets.AZURE_CLIENT_ID }}
           tenant-id: ${{ secrets.AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
       - name: Diagnose Azure resources
         run: |
-          echo "Current subscription:"
-          az account show --query "{name:name, id:id}" -o table
+          echo "=================================="
+          echo "AUTHENTICATED AZURE ACCOUNT"
+          echo "=================================="
 
-          echo "Available container registries:"
-          az acr list --query "[].{name:name, resourceGroup:resourceGroup, loginServer:loginServer}" -o table
-      - name: Get ACR login server
-        run: |
-          LOGIN_SERVER=$(az acr show \
+          az account show \
+            --query "{Subscription:name, SubscriptionId:id, TenantId:tenantId}" \
+            -o table
+
+          echo ""
+          echo "=================================="
+          echo "AVAILABLE SUBSCRIPTIONS"
+          echo "=================================="
+
+          az account list \
+            --query "[].{Name:name, SubscriptionId:id, TenantId:tenantId, State:state}" \
+            -o table
+
+          echo ""
+          echo "=================================="
+          echo "CONTAINER REGISTRIES IN CURRENT SUBSCRIPTION"
+          echo "=================================="
+
+          az acr list \
+            --query "[].{Name:name, ResourceGroup:resourceGroup, LoginServer:loginServer}" \
+            -o table
+
+          echo ""
+          echo "=================================="
+          echo "DIRECT REGISTRY LOOKUP"
+          echo "=================================="
+
+          az acr show \
             --name ScheducateRegistry \
-            --query loginServer -o tsv)
-
-          echo "Retrieved login server: $LOGIN_SERVER"
-
-          if [ -z "$LOGIN_SERVER" ]; then
-            echo "ERROR: ACR login server is empty."
-            exit 1
-          fi
-
-          echo "ACR_LOGIN_SERVER=$LOGIN_SERVER" >> "$GITHUB_ENV"
-
-      - name: Log in to ACR
-        run: az acr login --name ScheducateRegistry
-
-      - name: Build and push Docker image
-        run: |
-          docker build . \
-            -t "$ACR_LOGIN_SERVER/scheducate:${{ github.sha }}"
-
-          docker push \
-            "$ACR_LOGIN_SERVER/scheducate:${{ github.sha }}"
-
-      - name: Deploy container to App Service
-        uses: azure/webapps-deploy@v2
-        with:
-          app-name: scheducate-web
-          images: ${{ env.ACR_LOGIN_SERVER }}/scheducate:${{ github.sha }}
+            --query "{Name:name, ResourceGroup:resourceGroup, LoginServer:loginServer, Id:id}" \
+            -o json || echo "Direct registry lookup failed."
