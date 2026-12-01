@@ -1,3 +1,4 @@
+
 name: Scheducate CI
 
 on:
@@ -43,11 +44,11 @@ jobs:
 
       - name: Generate coverage report
         working-directory: Scheducate.Tests
-        run: >
-          reportgenerator 
-            "-reports:TestResults/**/coverage.cobertura.xml" 
-            "-targetdir:coverage-report" 
-            "-reporttypes:Html;TextSummary" 
+        run: |
+          reportgenerator \
+            "-reports:TestResults/**/coverage.cobertura.xml" \
+            "-targetdir:coverage-report" \
+            "-reporttypes:Html;TextSummary" \
             "-classfilters:-AspNetCoreGeneratedDocument.*;-Scheducate.Migrations.*;-Scheducate.Views.*"
 
       - name: Upload coverage report
@@ -56,3 +57,4 @@ jobs:
         with:
           name: scheducate-coverage-report
           path: Scheducate.Tests/coverage-report/**
+          if-no-files-found: warn
