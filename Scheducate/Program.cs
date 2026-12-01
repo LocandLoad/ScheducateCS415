@@ -10,13 +10,16 @@ var builder = WebApplication.CreateBuilder(args);
 
 var dbPassword = builder.Configuration["SQLPassword"];
 
+var databaseProvider = builder.Configuration["DatabaseProvider"] ?? "Sqlite";
 // Add services to the container.
 if (builder.Environment.IsEnvironment("Testing"))
 {
     builder.Services.AddDbContext<ApplicationDbContext>(options =>
         options.UseSqlite("Data Source=ScheducateTesting.db"));
 }
-else if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+else if (databaseProvider.Equals(
+        "SqlServer",
+        StringComparison.OrdinalIgnoreCase))
 {
     var connectionString = builder.Configuration
         .GetConnectionString("SqlServerConnection")
