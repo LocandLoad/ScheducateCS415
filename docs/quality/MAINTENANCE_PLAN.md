@@ -74,3 +74,7 @@ insufficient test coverage, and deployment or database configuration issues.
 
 Future maintainers should verify that the production environment,
 database configuration, and automated deployment workflow remain operational.
+
+The live public deployment has a quota for memory and cpu usage which will shut off the deployed app for a set ammount of time if they are exceeded.
+
+The current live deployment will be shut off on 1/1/2027 as it is only being used for CS415 project requirements
