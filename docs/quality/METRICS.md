@@ -15,10 +15,10 @@ Coverage is collected using Coverlet and ReportGenerator.
 
 | Measurement | Initial | Final |
 |---|---:|---:|
-| Line coverage | 6.2% | tbd |
-| Branch coverage | 31% | tbd |
-| Lines covered | 258 | tbd |
-| Lines not covered | 3841 | tbd |
+| Line coverage | 6.2% | 31.1% |
+| Branch coverage | 31% | 17.9% |
+| Lines covered | 258 | 153 |
+| Lines not covered | 3841 | 338 |
 
 ## 3. Code Quality
 
