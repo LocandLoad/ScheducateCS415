@@ -23,7 +23,7 @@ public class ScheducateWebApplicationFactory : WebApplicationFactory<Program>
         _connection.Open();
     }
 
-    
+
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
