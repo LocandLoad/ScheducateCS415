@@ -35,6 +35,7 @@ A backlog item is Done when:
 - Resulting 
 
 ## How to run docker container
+- Ensure a .env file exists with a password for your sql db
 - Run 'docker compose up -d db'
 - Run 'docker compose up -d app --build'
 - Navigate to localhost:8080
